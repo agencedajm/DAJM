@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AXA, l’expérience RH</title>
+<meta name="robots" content="noindex">
+<style>/*FONTS*/</style>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="bg" class="layer"></div>
+    <div id="dots" class="layer"></div>
+    <div id="scenes" class="layer"></div>
+    <div id="vignette" class="layer"></div>
+    <div id="grain" class="layer"></div>
+    <div id="hud" class="layer"></div>
+    <div id="wipes" class="layer"></div>
+  </div>
+</div>
+<div id="start"><div>Lancer la vidéo</div></div>
+<div id="ui"><button id="pp">Pause</button><input id="sc" type="range" min="0" max="214.84" step="0.04" value="0"><span id="tm">0:00</span></div>
+<audio id="au" src="assets/audio/bande_son_2015.m4a" preload="auto"></audio>
+<script>/*GSAP*/</script>
+<script>window.__ICONS=/*ICONS*/;window.__PORTRAITS=/*PORTRAITS*/;</script>
+<script>/*MAIN*/</script>
+<script>
+(function(){
+  var grain = document.getElementById('grain');
+  grain.style.backgroundImage = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>\")";
+  var stage = document.getElementById('stage');
+  var render = new URLSearchParams(location.search).has('render');
+  if (render) { document.getElementById('start').remove(); document.getElementById('ui').remove(); document.body.style.background = '#000'; return; }
+  function fit(){ var s = Math.min(innerWidth/1920, innerHeight/1080); stage.style.transform = 'scale(' + s + ')'; }
+  addEventListener('resize', fit); fit();
+  var au = document.getElementById('au'), pp = document.getElementById('pp'), sc = document.getElementById('sc'), tm = document.getElementById('tm');
+  var fmt = function(t){ t = Math.floor(t); return Math.floor(t/60) + ':' + ('0' + t%60).slice(-2); };
+  function loop(){ var t = au.currentTime; window.__render(t); sc.value = t; tm.textContent = fmt(t) + ' / 3:34'; requestAnimationFrame(loop); }
+  function toggle(){ if (au.paused) { au.play(); pp.textContent = 'Pause'; } else { au.pause(); pp.textContent = 'Lecture'; } }
+  document.getElementById('start').onclick = function(){ this.remove(); au.play(); requestAnimationFrame(loop); };
+  pp.onclick = toggle;
+  sc.oninput = function(){ au.currentTime = +sc.value; };
+  addEventListener('keydown', function(e){ if (e.code === 'Space') { e.preventDefault(); var s = document.getElementById('start'); if (s) s.click(); else toggle(); } });
+})();
+</script>
+</body>
+</html>
