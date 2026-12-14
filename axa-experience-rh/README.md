@@ -2,11 +2,13 @@
 
 Reprise en motion design du film “L’expérience RH… Flashback” réalisé pour la DRH d’AXA France en 2015. La bande-son d’origine (musique et voix off) est conservée telle quelle. L’animation est entièrement refaite et calée sur la voix off.
 
+Pour reprendre le projet dans une nouvelle conversation, lis d’abord `PASSATION.md`.
+
 - `video/AXA_experience_RH_2026.mp4` : la vidéo exportée (1920 × 1080, 25 i/s, 3 min 35).
 - `index.html` : la version animée, lisible dans le navigateur (bouton de lancement, pause, curseur, barre d’espace).
 - `assets/` : logo AXA vectorisé, portraits extraits du film de 2015, bande-son d’origine.
 - `src/` : script d’animation (`main.js`), styles, gabarit, liste des portraits par séquence, transcription horodatée de la voix off.
-- `tools/` : build (`build.js`), captures de contrôle (`stills.js`), rendu vidéo image par image (`render.js`).
+- `tools/` : build (`build.js`), captures de contrôle (`stills.js`), rendu vidéo image par image (`render.js`), scripts d’extraction du film de 2015 (`extraction/`).
 
 ## Principes repris du film de 2015
 
